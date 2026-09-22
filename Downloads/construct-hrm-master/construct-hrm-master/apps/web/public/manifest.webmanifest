@@ -1,0 +1,19 @@
+{
+  "name": "MSME BUILDHRM - Construction Site Cloud",
+  "short_name": "BUILDHRM",
+  "description": "Offline-first construction workforce attendance, supervisor gate kiosk, and statutory BOCW compliance platform.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "orientation": "any",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

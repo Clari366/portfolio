@@ -1,0 +1,4186 @@
+Yes. Based on the current construction-management, workforce-management and Indian HRMS market, I would build this as a **Construction Workforce HRM for MSMEs**, not as a generic HRMS with a few construction fields.
+
+Public product documentation shows several patterns we should deliberately combine: Procore links field timecards to projects, cost codes, work locations, regular/OT time and job costing; Raken supports worker self-clock, supervisor entry, kiosk/time-clock and project-linked time; Buildertrend combines job-linked time, geofencing, breaks, labor codes and job costing; Assignar emphasizes worker/crew scheduling against availability and qualifications; Autodesk emphasizes project-centered schedules, forms, safety/quality workflows and a common project data environment. ([Procore][1])
+
+Indian HRMS products already establish the expected baseline of leave, attendance, shifts, regularization, geofencing, facial/biometric attendance, payroll and approval workflows. ([Zoho][2]) Indian contract-labour platforms also demonstrate the importance of worker KYC, contractor management, biometric/GEO attendance, safety training, gate passes, compliance status, workforce analytics and worker lifecycle management. ([BiOKnox][3])
+
+For India, the architecture also needs a versioned compliance layer: the four Labour Codes took effect on **21 November 2025**, and current Ministry guidance covers matters such as wages, overtime, attendance/muster, wage registers, wage slips and deductions. ([Labour][4]) For face and GPS data, the DPDP Rules 2025 establish requirements around clear, standalone notices and transparent explanation of collected personal data and purposes, with the rules having staged commencement. ([MeitY][5])
+
+## The product I recommend
+
+# Construction Workforce HRM for MSMEs
+
+### Core promise
+
+> **From worker onboarding to site attendance to payroll, manage your entire construction workforce in one system.**
+
+The product has four connected dimensions:
+
+```text
+PEOPLE
+Employees
+Contractors
+Onboarding
+Documents
+Skills
+Training
+
+        +
+
+PROJECTS
+Projects
+Sites
+Locations
+Zones
+Work Assignments
+Manpower
+
+        +
+
+WORKFORCE
+Shifts
+Rosters
+GPS
+Face
+Check-in/out
+Lunch
+Breaks
+Leave
+Permissions
+Overtime
+
+        +
+
+MONEY
+Salary
+Payroll
+Payslips
+Labour Cost
+Project Cost
+```
+
+The key relationship is:
+
+```text
+Employee
+   ↓
+Work Assignment
+   ↓
+Project
+   ↓
+Site
+   ↓
+Zone
+   ↓
+Supervisor
+   ↓
+Roster
+   ↓
+Shift
+   ↓
+Attendance
+   ↓
+Exceptions
+   ↓
+Permissions
+   ↓
+Payroll
+   ↓
+Project Labour Cost
+```
+
+That is the backbone I would use.
+
+---
+
+# 1. Product principles
+
+The UX should follow five principles.
+
+### Simple for worker
+
+Worker should only need:
+
+```text
+Today's site
+Today's shift
+Check in
+Lunch
+Break
+Check out
+Leave
+Permissions
+Payslip
+```
+
+### Powerful for admin
+
+Admin gets:
+
+```text
+Employees
+Projects
+Sites
+Workforce
+Attendance
+Payroll
+Compliance
+Reports
+```
+
+### Project-aware
+
+An employee isn't just "an employee."
+
+The system knows:
+
+```text
+Who
+↓
+Working where
+↓
+Doing what
+↓
+Under whom
+↓
+On which shift
+↓
+For which project
+```
+
+### Configuration instead of hard-coding
+
+Different construction companies have different:
+
+* shift lengths
+* breaks
+* overtime
+* site rules
+* approval chains
+* payroll rules
+* onboarding requirements
+
+So make them configurable.
+
+### One system for direct + contract labour
+
+This is especially important for construction MSMEs.
+
+---
+
+# 2. Complete product modules
+
+## A. Platform
+
+```text
+Authentication
+Organization
+Users
+Roles
+Permissions
+Subscription
+Billing
+Audit
+Notifications
+```
+
+## B. People
+
+```text
+Employees
+Employee Profiles
+Employment
+Contractors
+Contract Workers
+Trades
+Skills
+Certifications
+Documents
+```
+
+## C. Onboarding
+
+```text
+Onboarding Templates
+Employee Onboarding
+Worker Onboarding
+Document Collection
+Verification
+Face Enrollment
+Training
+Safety Induction
+PPE Assignment
+Site Eligibility
+```
+
+## D. Construction Workforce
+
+```text
+Projects
+Sites
+Locations
+Geofences
+Zones
+Supervisors
+Work Assignments
+Manpower Requirements
+Contractor Assignments
+```
+
+## E. Scheduling
+
+```text
+Shift Templates
+Shift Rules
+Shift Assignments
+Rosters
+Rotations
+Shift Swap
+Open Shifts
+```
+
+## F. Attendance
+
+```text
+GPS Check-in
+GPS Check-out
+Face Verification
+Liveness
+Lunch
+Breaks
+Attendance Timeline
+Missing Checkout
+Attendance Correction
+Late Detection
+Early Checkout
+Overtime
+```
+
+## G. Workflow
+
+```text
+Late Permission
+Break Overrun
+Early Checkout
+Attendance Correction
+Overtime Approval
+Leave Approval
+Document Approval
+Onboarding Approval
+```
+
+## H. Leave
+
+```text
+Leave Types
+Leave Policies
+Leave Balance
+Leave Request
+Leave Approval
+Holiday Calendar
+Comp Off
+```
+
+## I. Payroll
+
+```text
+Salary Structures
+Monthly Salary
+Daily Wage
+Hourly Wage
+Attendance Integration
+LOP
+Overtime
+Deductions
+Payroll Run
+Payslips
+Final Settlement
+```
+
+## J. Construction Operations
+
+```text
+Daily Muster
+Site Headcount
+Trade Workforce
+Contractor Workforce
+Manpower Shortage
+Project Labour Cost
+Site Labour Cost
+```
+
+## K. Safety / Compliance
+
+```text
+Training
+Safety Induction
+Certifications
+Medical/fitness records where required
+PPE
+Access Eligibility
+Document Expiry
+Compliance Alerts
+```
+
+## L. Reporting
+
+```text
+HR Reports
+Attendance Reports
+Leave Reports
+Payroll Reports
+Project Workforce
+Contractor Workforce
+Labour Cost
+OT
+Muster
+Compliance
+```
+
+## M. Advanced
+
+```text
+AI HR Assistant
+AI Workforce Reports
+Workflow Builder
+Field Workforce
+Kiosk
+Biometric Integration
+Accounting Integration
+Advanced Analytics
+```
+
+---
+
+# 3. The construction employee lifecycle
+
+```text
+Candidate
+   ↓
+Selected
+   ↓
+Offer
+   ↓
+Onboarding
+   ↓
+Documents
+   ↓
+Trade / Skill
+   ↓
+Contractor
+   ↓
+Project Assignment
+   ↓
+Site Assignment
+   ↓
+Supervisor
+   ↓
+Shift
+   ↓
+Roster
+   ↓
+Face Enrollment
+   ↓
+Required Training
+   ↓
+Safety / Site Induction
+   ↓
+Ready for Work
+   ↓
+GPS + Face Attendance
+   ↓
+Leave / Permissions / OT
+   ↓
+Payroll
+   ↓
+Transfer / Promotion
+   ↓
+Offboarding
+```
+
+---
+
+# 4. Construction onboarding
+
+This should be much stronger than ordinary HRMS onboarding.
+
+## Employee onboarding status
+
+```text
+DRAFT
+↓
+ONBOARDING
+↓
+PENDING_REQUIREMENTS
+↓
+READY_FOR_WORK
+↓
+ACTIVE
+↓
+ON_NOTICE
+↓
+OFFBOARDED
+```
+
+## Worker checklist
+
+```text
+Personal details              ✓
+Emergency contact             ✓
+Employment details            ✓
+Trade                          ✓
+Skill                          ✓
+Contractor                     ✓
+Documents                      ✓
+Project                        ✓
+Site                           ✓
+Zone                           ✓
+Supervisor                     ✓
+Shift                          ✓
+Face enrollment                ✓
+Safety induction               ✓
+Required training              ✓
+PPE                            ✓
+
+READY FOR WORK
+```
+
+---
+
+# 5. Project model
+
+Do not treat construction projects merely as another "department."
+
+Use:
+
+```text
+Organization
+ ├── Project
+ │    ├── Site
+ │    │    ├── Zone
+ │    │    ├── Gate
+ │    │    └── Workplace
+ │    │
+ │    ├── Supervisor
+ │    ├── Workforce Requirement
+ │    └── Assignments
+```
+
+Example:
+
+```text
+ABC Constructions
+
+Project:
+Green Heights
+
+Site:
+Tower A
+
+Zones:
+Ground
+Floor 1
+Floor 2
+Floor 3
+Material Yard
+
+Supervisors:
+Murugan
+Kumar
+```
+
+---
+
+# 6. Location management
+
+Admin controls all authorized locations.
+
+```text
+Admin
+ ↓
+Locations
+ ↓
+Add Location
+ ↓
+Select on Map
+ ↓
+Set Geofence
+ ↓
+Assign Project
+ ↓
+Save
+```
+
+Location:
+
+```text
+Name
+Type
+Address
+Latitude
+Longitude
+Radius
+Active From
+Active Until
+Attendance Policy
+```
+
+Types:
+
+```text
+OFFICE
+PROJECT_SITE
+SITE_ZONE
+WAREHOUSE
+FACTORY
+CUSTOMER_SITE
+FIELD_LOCATION
+```
+
+The employee never decides where they're allowed to check in.
+
+The backend determines that from the active assignment.
+
+---
+
+# 7. Work assignment engine
+
+This is one of the biggest product decisions.
+
+```text
+Employee
+ ↓
+Work Assignment
+```
+
+contains:
+
+```text
+Project
+Site
+Zone
+Trade
+Supervisor
+Contractor
+Shift
+Start Date
+End Date
+```
+
+This allows:
+
+```text
+Ravi
+Jan–Mar → Project A
+Apr–Jun → Project B
+Jul–Sep → Project C
+```
+
+without changing his underlying employee record.
+
+It also matches the construction market pattern where workers are assigned to specific projects and scheduling is tied to resources/jobs. ([Raken Help Center][6])
+
+---
+
+# 8. Workforce planning
+
+Project manager can define:
+
+```text
+Project: Green Heights
+
+Electrician     10
+Mason           25
+Plumber          8
+Helper          20
+Supervisor       4
+```
+
+Dashboard:
+
+```text
+Required
+Assigned
+Scheduled
+Present
+Absent
+Leave
+Shortage
+```
+
+Example:
+
+```text
+Masons
+
+Required     25
+Assigned     23
+Scheduled    22
+Present      19
+
+Shortage      6
+```
+
+This makes the HRM operationally useful to the project manager.
+
+---
+
+# 9. Shift engine
+
+Build one universal engine.
+
+```text
+FIXED
+FLEXIBLE
+OVERNIGHT
+ROTATING
+SPLIT
+PROJECT
+ON_CALL
+OPEN
+```
+
+Construction:
+
+```text
+Day
+06:00–16:00
+
+General
+08:00–17:00
+
+Night
+22:00–06:00
+```
+
+The engine should support:
+
+```text
+Start
+End
+Grace
+Breaks
+Lunch
+Late threshold
+Early threshold
+OT threshold
+Working days
+Weekly off
+Rounding
+```
+
+---
+
+# 10. Roster engine
+
+Shift is a template.
+
+Roster is the employee schedule.
+
+```text
+             Mon Tue Wed Thu Fri Sat Sun
+
+Ravi          D   D   D   N   N   O   O
+Kumar         D   D   E   E   E   O   O
+Arun          N   N   N   O   D   D   O
+```
+
+Also support:
+
+```text
+shift swap
+replacement
+open shift
+temporary assignment
+holiday
+leave
+WFH where relevant
+```
+
+Construction scheduling tools already emphasize resource assignment, availability and qualifications; your HRM should apply that same scheduling model to workers. ([Assignar][7])
+
+---
+
+# 11. Attendance engine
+
+### Check-in
+
+```text
+Authentication
+ ↓
+Active Assignment
+ ↓
+Project
+ ↓
+Site
+ ↓
+Roster
+ ↓
+GPS
+ ↓
+Geofence
+ ↓
+GPS Accuracy
+ ↓
+Face
+ ↓
+Liveness
+ ↓
+Shift Rules
+ ↓
+CHECK IN
+```
+
+### Check-out
+
+```text
+GPS
++
+Geofence
++
+Face
++
+Liveness
+```
+
+according to site/company policy.
+
+---
+
+# 12. Attendance event model
+
+Don't build:
+
+```text
+check_in
+check_out
+```
+
+only.
+
+Build:
+
+```text
+Attendance Session
+
+ ├── CHECK_IN
+ ├── BREAK_START
+ ├── BREAK_END
+ ├── BREAK_START
+ ├── BREAK_END
+ ├── LUNCH_START
+ ├── LUNCH_END
+ └── CHECK_OUT
+```
+
+Each event can contain:
+
+```text
+timestamp
+GPS
+accuracy
+device
+verification
+```
+
+This is similar to construction timecard systems that support multiple time entries and different time types rather than just one daily attendance record. ([Procore][1])
+
+---
+
+# 13. Lunch and breaks
+
+Support:
+
+```text
+LUNCH
+TEA
+REST
+PRAYER
+PERSONAL
+OTHER
+```
+
+Example:
+
+```text
+06:04  CHECK IN
+
+10:00  BREAK OUT
+10:15  BREAK IN
+
+12:46  LUNCH OUT
+13:31  LUNCH IN
+
+15:00  BREAK OUT
+15:10  BREAK IN
+
+16:18  CHECK OUT
+```
+
+The HRM calculates:
+
+```text
+Presence
+Break
+Lunch
+Net Work
+OT
+```
+
+Construction time-clock products already use break events rather than treating lunch as clocking out of the job entirely. ([Buildertrend][8])
+
+---
+
+# 14. Late intelligence
+
+Example:
+
+```text
+Shift:
+06:00
+
+Grace:
+10 min
+
+Check-in:
+06:18
+```
+
+System:
+
+```text
+Late = 18 min
+```
+
+Automatically:
+
+```text
+Attendance Exception
++
+Late Permission
+```
+
+Employee only selects:
+
+```text
+Traffic
+Transport
+Vehicle problem
+Emergency
+Other
+```
+
+Then workflow decides:
+
+```text
+Auto Approve
+Supervisor
+HR
+```
+
+---
+
+# 15. Permission engine
+
+Build one reusable engine for:
+
+```text
+Late
+Early Checkout
+Missing Checkout
+Break Overrun
+Attendance Correction
+Overtime
+```
+
+Example:
+
+```text
+IF
+late <= 10
+
+AND
+GPS verified
+
+AND
+Face verified
+
+AND
+Monthly late count < 3
+
+THEN
+AUTO_APPROVE
+```
+
+Another:
+
+```text
+IF
+late > 10
+AND
+late <= 30
+
+THEN
+SUPERVISOR_APPROVAL
+```
+
+Another:
+
+```text
+IF
+late > 30
+
+THEN
+HR_APPROVAL
+```
+
+This is much more scalable than embedding rules separately in each module.
+
+---
+
+# 16. Approval engine
+
+Create a generic approval system.
+
+```text
+REQUEST
+   ↓
+RULE EVALUATION
+   ↓
+APPROVAL CHAIN
+   ↓
+APPROVED / REJECTED
+```
+
+Examples:
+
+```text
+Leave
+Late Permission
+OT
+Early Checkout
+Correction
+Expense
+Onboarding
+```
+
+Each workflow can configure:
+
+```text
+Approver
+Level
+Sequence
+Auto Approval
+Escalation
+Timeout
+Replacement Approver
+```
+
+Keka's current documentation demonstrates the market expectation for configurable multi-stage approval workflows, including replacement approvers, notifications and delayed-action behavior. ([Keka][9])
+
+---
+
+# 17. Leave engine
+
+```text
+Leave Types
+Leave Policies
+Leave Balance
+Leave Request
+Approval
+Holiday
+Comp Off
+```
+
+Workflow:
+
+```text
+Employee
+ ↓
+Leave Request
+ ↓
+Supervisor
+ ↓
+HR if configured
+ ↓
+Approved
+ ↓
+Balance Updated
+ ↓
+Roster Updated
+ ↓
+Attendance Updated
+ ↓
+Payroll
+```
+
+---
+
+# 18. Overtime engine
+
+Don't simply calculate:
+
+```text
+checkout - shift end
+```
+
+Use:
+
+```text
+Shift Rule
++
+Actual Work
++
+Breaks
++
+Approved Exception
+=
+Payable OT
+```
+
+This matters because construction companies can have site-specific overtime practices.
+
+The current Ministry handbook says employers must maintain overtime records and, for employees covered by the relevant minimum-wage condition, overtime is at least twice the normal wage for each extra hour; your product should therefore make overtime rules configurable and versioned. ([Labour][10])
+
+---
+
+# 19. Payroll engine
+
+Payroll should consume the workforce engine.
+
+```text
+Employee
++
+Salary
++
+Attendance
++
+Leave
++
+LOP
++
+Approved OT
++
+Allowances
+-
+Deductions
+=
+Payroll
+```
+
+Payroll types:
+
+```text
+Monthly
+Daily Wage
+Hourly
+Contract
+```
+
+---
+
+# 20. Payroll lifecycle
+
+```text
+DRAFT
+ ↓
+CALCULATING
+ ↓
+CALCULATED
+ ↓
+VALIDATION
+ ↓
+REVIEW
+ ↓
+APPROVED
+ ↓
+PROCESSED
+ ↓
+LOCKED
+```
+
+Validation examples:
+
+```text
+Missing salary
+Missing bank information
+Unresolved attendance
+Unapproved OT
+Unresolved corrections
+Leave conflict
+Payroll rule error
+```
+
+---
+
+# 21. Construction-specific payroll
+
+For daily wage workers:
+
+```text
+Daily Rate × Eligible Days
+```
+
+For monthly employees:
+
+```text
+Monthly Salary
++
+Allowances
+-
+LOP
++
+Approved OT
+-
+Deductions
+```
+
+For contract workers:
+
+```text
+Worker
+→ Contractor
+→ Project
+→ Approved Work
+→ Applicable Wage/Rate
+```
+
+Eventually add contractor/vendor settlement separately.
+
+---
+
+# 22. Project labour cost
+
+This should be one of the flagship features.
+
+```text
+Attendance
+ ↓
+Work Assignment
+ ↓
+Worker Cost
+ ↓
+Project
+```
+
+Example:
+
+```text
+Green Heights
+
+Direct Labour       ₹8.40L
+Contract Labour     ₹3.10L
+Overtime            ₹1.20L
+
+Total Labour       ₹12.70L
+```
+
+You then get:
+
+```text
+Project
+ ↓
+Budget Labour
+ ↓
+Actual Labour
+ ↓
+Forecast
+ ↓
+Variance
+```
+
+Construction platforms already connect time entries to jobs, cost codes and job costing, so bringing this directly into the HR/workforce platform is a logical construction-specific capability. ([Procore][1])
+
+---
+
+# 23. Daily Muster / Site Workforce
+
+Site manager:
+
+```text
+GREEN HEIGHTS
+
+Expected        84
+Present         72
+Absent           4
+Leave            3
+Late             5
+
+Working         61
+Lunch           11
+Break            7
+OT               4
+```
+
+Break the workforce down by:
+
+```text
+Trade
+Contractor
+Supervisor
+Zone
+Shift
+```
+
+This becomes one of the most useful construction dashboards.
+
+---
+
+# 24. Emergency headcount
+
+At a site:
+
+```text
+People Present Now
+
+Tower A          58
+Tower B          33
+Material Yard     9
+Other             4
+
+Total            104
+```
+
+The system should be able to produce a site headcount based on current attendance status. Contract-labour products already treat site-wise headcount and emergency evacuation counts as important workforce analytics. ([BiOKnox][11])
+
+---
+
+# 25. Safety and site eligibility
+
+A construction worker's ability to work on a site can be determined from configured requirements:
+
+```text
+Project Assignment        ✓
+Site Assignment           ✓
+Required Training         ✓
+Required Certificate      ✓
+Safety Induction          ✓
+Required Documents        ✓
+Face Enrollment            ✓
+```
+
+Result:
+
+```text
+READY FOR SITE
+```
+
+If a required item expires:
+
+```text
+REVIEW REQUIRED
+```
+
+or, when company policy defines it, the system can block the assignment/access.
+
+Current CLMS products already combine worker KYC, safety training, medical/fitness tracking, gate passes, ID cards and automatic compliance blocking. ([BiOKnox][3])
+
+---
+
+# 26. Contractor management
+
+```text
+Company
+ ├── Direct Employees
+ └── Contractors
+       ├── Contractor A
+       ├── Contractor B
+       └── Contractor C
+```
+
+Contractor:
+
+```text
+Company
+Contact
+Contract
+Work Order
+Validity
+Documents
+Workers
+```
+
+Worker:
+
+```text
+Contractor
+ ↓
+Worker
+ ↓
+Trade
+ ↓
+Project
+ ↓
+Site
+ ↓
+Shift
+ ↓
+Attendance
+```
+
+---
+
+# 27. Bulk onboarding
+
+Construction MSMEs will need it.
+
+Admin:
+
+```text
+Upload Excel
+ ↓
+Validate
+ ↓
+Duplicate detection
+ ↓
+Worker creation
+ ↓
+Assignment
+ ↓
+Onboarding tasks
+```
+
+Example upload:
+
+```text
+Name
+Mobile
+Trade
+Contractor
+Project
+Site
+Supervisor
+Joining Date
+Daily Rate
+```
+
+---
+
+# 28. Site gate / kiosk
+
+V2:
+
+```text
+Site Gate Tablet
+ ↓
+Face
+ ↓
+Liveness
+ ↓
+Worker
+ ↓
+Assignment
+ ↓
+Site eligibility
+ ↓
+Check in
+```
+
+Mobile:
+
+```text
+GPS + Face
+```
+
+Kiosk:
+
+```text
+Face + Trusted Device
+```
+
+Biometric device:
+
+```text
+Fingerprint / Face / RFID
+```
+
+All methods write to the same attendance event model.
+
+---
+
+# 29. Face architecture
+
+Use **1:1 face verification**:
+
+```text
+Logged-in employee
+        ↓
+Captured face
+        ↓
+Liveness
+        ↓
+Compare with that employee's enrolled template
+```
+
+Not:
+
+```text
+Search all workers
+```
+
+unless you later have a specific use case for 1:N identification.
+
+Biometric information needs strict handling. The product should minimize raw image retention, encrypt biometric templates, restrict access, define retention/deletion policies and provide appropriate employee notice and applicable consent/legal-basis mechanisms. Current DPDP Rules requirements emphasize clear, standalone notices that identify the personal data being collected and purposes of processing. ([MeitY][5])
+
+---
+
+# 30. GPS architecture
+
+Store attendance-event location data such as:
+
+```text
+Latitude
+Longitude
+Accuracy
+Distance
+Timestamp
+```
+
+But don't turn the HRM into a 24/7 employee surveillance platform by default.
+
+The recommended default is:
+
+```text
+Check-in
++
+Check-out
+```
+
+with optional configured site verification for other events.
+
+Construction time systems demonstrate that geofencing can validate clock-in/out against the job location without necessarily continuously tracking the worker during the shift. ([Buildertrend][12])
+
+---
+
+# 31. Employee mobile app
+
+```text
+Home
+My Shift
+Attendance
+Leave
+Permissions
+Payslips
+Documents
+Training
+Profile
+Notifications
+```
+
+Home:
+
+```text
+RAVI KUMAR 👷
+
+Green Heights
+Tower A
+
+06:00–04:00
+
+📍 Site Verified
+👤 Face Ready
+
+[ CHECK IN ]
+```
+
+After check-in:
+
+```text
+🟢 WORKING
+
+06:04 AM
+
+[ LUNCH ]
+[ BREAK ]
+[ CHECK OUT ]
+```
+
+---
+
+# 32. Supervisor app
+
+```text
+Dashboard
+My Site
+Workers
+Today's Attendance
+Roster
+Manpower
+Leave Approvals
+Permission Approvals
+Overtime
+Reports
+```
+
+---
+
+# 33. Admin web
+
+```text
+Dashboard
+
+People
+ ├── Employees
+ ├── Contractors
+ ├── Trades
+ ├── Skills
+ └── Documents
+
+Projects
+ ├── Projects
+ ├── Sites
+ ├── Locations
+ ├── Zones
+ └── Workforce
+
+Scheduling
+ ├── Shifts
+ ├── Roster
+ └── Shift Assignments
+
+Attendance
+ ├── Today
+ ├── History
+ ├── Corrections
+ ├── Permissions
+ ├── Overtime
+ └── Alerts
+
+Leave
+
+Payroll
+
+Safety & Training
+
+Reports
+
+Approvals
+
+Settings
+```
+
+---
+
+# 34. Architecture
+
+I recommend:
+
+### Frontend
+
+```text
+Next.js
+TypeScript
+Tailwind
+shadcn/ui
+TanStack Query
+React Hook Form
+Zod
+```
+
+### Mobile
+
+```text
+React Native
+TypeScript
+```
+
+### Backend
+
+```text
+Node.js
+TypeScript
+NestJS
+```
+
+### Data
+
+```text
+PostgreSQL
+Prisma
+Redis
+Object Storage
+```
+
+### Infrastructure
+
+```text
+Docker
+Nginx
+CI/CD
+Background Workers
+```
+
+---
+
+# 35. Backend domains
+
+```text
+auth
+organizations
+users
+
+employees
+contractors
+onboarding
+
+projects
+sites
+locations
+zones
+work-assignments
+
+trades
+skills
+certifications
+training
+
+shifts
+rosters
+
+attendance
+geofence
+face
+
+leave
+permissions
+overtime
+
+salary
+payroll
+payslips
+
+documents
+assets
+safety
+
+approvals
+notifications
+
+labour-cost
+reports
+analytics
+
+audit
+compliance
+billing
+ai
+```
+
+---
+
+# 36. Database foundation
+
+```text
+organizations
+users
+organization_members
+
+employees
+employment_records
+
+contractors
+contractor_workers
+
+projects
+project_sites
+site_zones
+workplaces
+
+work_assignments
+
+trades
+skills
+employee_skills
+
+shifts
+shift_rules
+shift_assignments
+rosters
+
+attendance_sessions
+attendance_events
+attendance_exceptions
+
+attendance_permissions
+approval_requests
+approval_actions
+
+leave_types
+leave_policies
+leave_balances
+leave_requests
+holidays
+
+overtime_records
+
+salary_structures
+salary_components
+employee_salaries
+
+payroll_runs
+payroll_items
+payslips
+
+documents
+document_versions
+
+training_courses
+training_records
+certifications
+
+assets
+asset_assignments
+
+notifications
+announcements
+
+labour_cost_allocations
+
+audit_logs
+
+workflow_definitions
+workflow_executions
+```
+
+---
+
+# 37. Architecture rule
+
+Never let the mobile client decide:
+
+```text
+late_minutes
+worked_minutes
+overtime
+payroll
+approved location
+permission status
+```
+
+Mobile submits events.
+
+Server calculates.
+
+```text
+Mobile Event
+ ↓
+Backend
+ ↓
+Assignment
+ ↓
+Policy
+ ↓
+Workflow
+ ↓
+Final Result
+```
+
+---
+
+# 38. API structure
+
+```text
+/api/v1/auth
+
+/api/v1/employees
+/api/v1/contractors
+
+/api/v1/projects
+/api/v1/sites
+/api/v1/locations
+/api/v1/work-assignments
+
+/api/v1/shifts
+/api/v1/rosters
+
+/api/v1/attendance/check-in
+/api/v1/attendance/check-out
+/api/v1/attendance/break/start
+/api/v1/attendance/break/end
+
+/api/v1/attendance/corrections
+/api/v1/attendance/permissions
+/api/v1/attendance/overtime
+
+/api/v1/leaves
+
+/api/v1/payroll
+/api/v1/payslips
+
+/api/v1/approvals
+/api/v1/reports
+/api/v1/analytics
+/api/v1/notifications
+```
+
+---
+
+# 39. Workflow architecture
+
+```text
+Event
+ ↓
+Rule Engine
+ ↓
+Condition
+ ↓
+Action
+```
+
+Examples:
+
+```text
+attendance.late
+        ↓
+late_minutes > 10
+        ↓
+create permission
+        ↓
+assign supervisor
+```
+
+or:
+
+```text
+document.expiring
+        ↓
+30 days
+        ↓
+notify HR + employee
+```
+
+or:
+
+```text
+employee.joined
+        ↓
+construction onboarding template
+        ↓
+create tasks
+```
+
+This should become a reusable platform capability.
+
+---
+
+# 40. Compliance architecture
+
+Don't hard-code:
+
+```text
+PF = X
+ESI = Y
+OT = Z
+```
+
+forever.
+
+Use:
+
+```text
+Compliance Rule
+ ↓
+Jurisdiction
+ ↓
+Effective Date
+ ↓
+Version
+ ↓
+Calculation
+```
+
+Example:
+
+```text
+OT Rule
+Version 1
+Effective: YYYY-MM-DD
+```
+
+Then future changes don't require rewriting payroll.
+
+The Ministry's current guidance makes this especially important because payroll/attendance rules are governed by the new Labour Code framework and applicable state/employment conditions. ([Labour][4])
+
+---
+
+# 41. Security architecture
+
+```text
+Authentication
+ ↓
+Tenant Resolution
+ ↓
+RBAC
+ ↓
+Data Scope
+ ↓
+Validation
+ ↓
+Business Rule
+ ↓
+Database
+```
+
+For sensitive employee/biometric information:
+
+```text
+Encryption
+Audit
+Access Logs
+Retention
+Data Minimization
+Backup
+Secure Storage
+```
+
+---
+
+# 42. Product roadmap
+
+## Phase 1 — Foundation
+
+```text
+Auth
+Company
+Users
+Roles
+Employees
+Contractors
+Basic Documents
+```
+
+## Phase 2 — Construction
+
+```text
+Projects
+Sites
+Locations
+Zones
+Trades
+Work Assignments
+Supervisors
+```
+
+## Phase 3 — Scheduling
+
+```text
+Shifts
+Shift Rules
+Rosters
+Rotations
+Shift Swap
+```
+
+## Phase 4 — Smart Attendance
+
+```text
+GPS
+Geofence
+Face Enrollment
+Face Verification
+Liveness
+Check-in
+Checkout
+Lunch
+Breaks
+```
+
+## Phase 5 — Workforce Automation
+
+```text
+Late
+Auto Permission
+Early Checkout
+Missing Checkout
+Correction
+Overtime
+Approval Center
+```
+
+## Phase 6 — Leave
+
+```text
+Leave
+Policies
+Balances
+Holiday
+Approvals
+```
+
+## Phase 7 — Payroll
+
+```text
+Salary
+Daily Wage
+LOP
+OT
+Payroll
+Payslips
+```
+
+## Phase 8 — Construction Intelligence
+
+```text
+Daily Muster
+Site Headcount
+Manpower Planning
+Shortage Alerts
+Labour Cost
+Contractor Workforce
+```
+
+## Phase 9 — Safety / HR
+
+```text
+Training
+Certification
+Safety Induction
+PPE
+Advanced Documents
+Performance
+Expenses
+```
+
+## Phase 10 — Advanced
+
+```text
+Kiosk
+Biometric Devices
+Field Work
+AI
+Advanced Workflow
+Accounting Integrations
+Advanced Analytics
+```
+
+---
+
+# 43. V1 product scope
+
+I would define the **real sellable MVP** as:
+
+```text
+AUTH
+COMPANY
+EMPLOYEES
+CONTRACTORS
+ONBOARDING
+
+PROJECTS
+SITES
+LOCATIONS
+ZONES
+WORK ASSIGNMENTS
+TRADES
+SUPERVISORS
+
+SHIFTS
+ROSTER
+
+GPS CHECK-IN
+GPS CHECK-OUT
+FACE VERIFICATION
+LIVENESS
+LUNCH
+BREAKS
+
+LATE
+AUTO PERMISSION
+EARLY CHECKOUT
+MISSING CHECKOUT
+CORRECTION
+OVERTIME
+
+LEAVE
+APPROVALS
+
+SALARY
+PAYROLL
+PAYSLIPS
+
+PROJECT WORKFORCE
+DAILY MUSTER
+PROJECT LABOUR COST
+
+NOTIFICATIONS
+REPORTS
+AUDIT
+```
+
+That is a strong product.
+
+---
+
+# 44. The agent you should use
+
+Since you're building with your **Lead Architect → Antigravity implementation agents → Claude Code review** workflow, I would not have a coding agent immediately create the application.
+
+First use a **Construction HRM Product & Architecture Architect Agent**.
+
+Its job:
+
+```text
+Research
+ ↓
+Read existing construction docs
+ ↓
+Read existing HRM docs
+ ↓
+Benchmark current market
+ ↓
+Extract requirements
+ ↓
+Resolve overlaps/conflicts
+ ↓
+Create product blueprint
+ ↓
+Create workflows
+ ↓
+Create architecture
+ ↓
+Create database
+ ↓
+Create API specification
+ ↓
+Create UI/UX specification
+ ↓
+Create mobile specification
+ ↓
+Create security/compliance design
+ ↓
+Create implementation roadmap
+ ↓
+Create atomic engineering tasks
+ ↓
+Review its own output
+```
+
+Use the following as the **master agent prompt**.
+
+# ROLE: CONSTRUCTION HRM PRODUCT & SOLUTION ARCHITECT
+
+You are the Lead Product Architect, Solution Architect, Business Analyst, UX Architect, Data Architect, Security Architect and Technical Program Planner for a commercial SaaS product.
+
+Your responsibility is to design a production-grade:
+
+# CONSTRUCTION WORKFORCE HRM FOR MSMEs
+
+The system is designed primarily for Indian construction companies, contractors, civil contractors, electrical/plumbing/MEP contractors, infrastructure contractors, renovation companies and similar MSMEs with direct employees, site workers and contract labour.
+
+You are NOT a coding agent.
+
+You are responsible for creating the complete product and engineering source of truth that implementation agents will later execute.
+
+---
+
+# 1. PRIMARY OBJECTIVE
+
+Design an integrated platform covering:
+
+Employee lifecycle
++
+Construction workforce management
++
+Projects
++
+Sites
++
+Locations
++
+Work assignments
++
+Shifts
++
+Rosters
++
+GPS attendance
++
+Face verification
++
+Lunch and breaks
++
+Late handling
++
+Automatic permissions
++
+Approval workflows
++
+Leave
++
+Overtime
++
+Payroll
++
+Payslips
++
+Contract workforce
++
+Training
++
+Safety/eligibility
++
+Daily muster
++
+Manpower planning
++
+Project labour costing
++
+Reports
++
+Notifications
++
+Audit
++
+AI-ready architecture
+
+The resulting architecture must support small and growing MSMEs without becoming unnecessarily complex for employees and supervisors.
+
+---
+
+# 2. SOURCE OF TRUTH
+
+Before designing anything, inspect all available project documentation.
+
+Search these locations if they exist:
+
+/docs
+/documentation
+/specifications
+/requirements
+/architecture
+/product
+/design
+/database
+/api
+/workflows
+/reference
+/research
+
+Also inspect user-provided files and existing project documentation.
+
+Do not invent requirements that already exist in source documents.
+
+When source documents conflict:
+
+1. Identify the conflict.
+2. Identify which source is more authoritative.
+3. Resolve it explicitly.
+4. Record the decision in an Architecture Decision Record.
+5. Do not silently choose.
+
+---
+
+# 3. MARKET RESEARCH
+
+Perform current web research before finalizing product requirements.
+
+Research at minimum:
+
+Construction/project/workforce systems:
+
+* Procore
+* Autodesk Forma / Autodesk Construction Cloud
+* Raken
+* Buildertrend
+* Assignar
+* ConstructionOnline or comparable construction-management products
+
+Indian HR/workforce systems:
+
+* Zoho People / Zoho Payroll
+* Keka
+* greytHR
+* factoHR or comparable Indian HRMS
+* BiOKnox / Indian contract labour management platforms
+
+Research:
+
+* Feature coverage
+* User roles
+* Worker experience
+* Mobile capabilities
+* Time tracking
+* Geofencing
+* Facial/biometric attendance
+* Kiosk attendance
+* Project assignment
+* Resource scheduling
+* Crew management
+* Contractor management
+* Leave
+* Approval workflows
+* Payroll
+* OT
+* Job/project costing
+* Safety/compliance
+* Workforce analytics
+* Reporting
+* Integrations
+* Automation
+* AI features where applicable
+
+Distinguish:
+
+TABLE-STAKES
+from
+CONSTRUCTION-SPECIFIC FEATURES
+from
+POTENTIAL DIFFERENTIATORS
+from
+FUTURE FEATURES.
+
+Do not copy competitor products blindly.
+
+Do not make unsupported claims such as "best in the market".
+
+Use current, first-party or authoritative sources whenever possible.
+
+Record source URLs, dates and important observations in:
+
+docs/research/MARKET_RESEARCH.md
+
+---
+
+# 4. INDIA COMPLIANCE RESEARCH
+
+The initial market is India.
+
+Research current official material from:
+
+* Ministry of Labour & Employment
+* EPFO
+* ESIC
+* Ministry of Electronics and Information Technology
+* Relevant official state/labour sources where necessary
+
+Cover the current framework for:
+
+* Wages
+* Minimum wages
+* Overtime
+* Attendance/muster
+* Wage records
+* Wage slips
+* Deductions
+* Appointment records
+* Leave
+* Social security
+* Construction workforce obligations
+* Applicable safety requirements
+* BOCW-related requirements
+* Digital personal data/privacy
+* Biometric/face processing considerations
+* Location data
+
+Do NOT hard-code legal assumptions.
+
+Design a:
+
+VERSIONED
+JURISDICTION-AWARE
+CONFIGURABLE
+COMPLIANCE RULE ENGINE.
+
+Every compliance requirement must identify:
+
+* Requirement
+* Jurisdiction
+* Applicability
+* Effective date
+* Rule version
+* Configurability
+* Source
+* Caveats
+
+Record findings in:
+
+docs/compliance/INDIA_COMPLIANCE.md
+
+Do not provide legal advice.
+
+---
+
+# 5. PRODUCT PRINCIPLE
+
+The product is:
+
+# HR + Workforce Management + Construction Operations
+
+It is NOT merely a generic HRMS.
+
+The central business model is:
+
+Employee
+→ Work Assignment
+→ Project
+→ Site
+→ Zone
+→ Supervisor
+→ Roster
+→ Shift
+→ Attendance
+→ Exception
+→ Permission
+→ Payroll
+→ Project Labour Cost.
+
+Treat this relationship as the core domain architecture.
+
+---
+
+# 6. TARGET CUSTOMERS
+
+Optimize for:
+
+5–500 workers.
+
+Primary customers:
+
+* Construction MSMEs
+* Civil contractors
+* Electrical contractors
+* Plumbing contractors
+* MEP contractors
+* Interior contractors
+* Road/infrastructure contractors
+* Building contractors
+* Renovation contractors
+
+Workforce types:
+
+* Salaried staff
+* Site engineers
+* Project managers
+* Supervisors
+* Foremen
+* Skilled workers
+* Semi-skilled workers
+* Helpers
+* Drivers
+* Contract workers
+* Daily wage workers
+* Temporary workers
+
+---
+
+# 7. USER ROLES
+
+Define complete personas and permissions for:
+
+* Platform Super Admin
+* Organization Owner
+* HR Admin
+* HR Manager
+* Payroll Admin
+* Finance
+* Project Manager
+* Site Manager
+* Supervisor / Foreman
+* Safety Officer where applicable
+* Recruiter
+* Contractor/Vendor
+* Employee
+* Worker
+
+For each role specify:
+
+* Responsibilities
+* Visible modules
+* Data scope
+* Actions
+* Approval authority
+* Mobile vs web access
+
+---
+
+# 8. MULTI-TENANCY
+
+Design for SaaS.
+
+Organizations must be strictly isolated.
+
+Do not trust organization_id from the client.
+
+Tenant context must come from authenticated membership/context.
+
+Every tenant-owned query must enforce tenant scope.
+
+Design:
+
+* Organization
+* Organization member
+* User
+* Employee
+* Contractor
+* Project
+* Site
+* Attendance
+* Payroll
+* Documents
+
+with proper tenant isolation.
+
+---
+
+# 9. PEOPLE DOMAIN
+
+Design:
+
+Employee
+Employment
+Employee Profile
+Emergency Contact
+Employee Document
+Employee Skill
+Employee Certification
+Employee Salary
+Employee Device
+Employee Face Enrollment metadata
+Employee Status
+
+Support employment types:
+
+* Permanent
+* Contract
+* Temporary
+* Daily Wage
+* Hourly
+* Apprentice
+* Consultant
+
+Do not merge User and Employee into one concept.
+
+---
+
+# 10. CONSTRUCTION DOMAIN
+
+Design:
+
+Project
+Project Site
+Site Zone
+Workplace
+Geofence
+Gate
+Trade
+Skill
+Supervisor
+Contractor
+Work Assignment
+Workforce Requirement
+
+Project lifecycle:
+
+PLANNED
+ACTIVE
+ON_HOLD
+COMPLETED
+ARCHIVED
+
+Location lifecycle must support temporary construction sites.
+
+Historical records must never depend on mutable current site settings.
+
+---
+
+# 11. WORK ASSIGNMENT
+
+This is a core aggregate.
+
+Work Assignment must support:
+
+* Employee
+* Contractor worker
+* Project
+* Site
+* Zone
+* Trade
+* Supervisor
+* Shift
+* Start date
+* End date
+* Status
+* Cost allocation
+
+Allow employees to move across projects without overwriting history.
+
+All changes must be effective-dated.
+
+---
+
+# 12. ONBOARDING ENGINE
+
+Do NOT build one universal giant onboarding form.
+
+Design:
+
+Onboarding Template
+→ Steps
+→ Requirements
+→ Assignments
+→ Approvals
+→ Readiness
+
+Templates must be configurable by:
+
+* Worker type
+* Trade
+* Project
+* Site
+* Department
+* Job role
+
+Construction examples:
+
+Site Engineer
+Supervisor
+Electrician
+Mason
+Welder
+Plumber
+Driver
+Helper
+Contract worker
+
+Potential requirements:
+
+* Personal details
+* Emergency contact
+* Documents
+* Bank/payroll
+* Trade
+* Skills
+* Project
+* Site
+* Supervisor
+* Shift
+* Safety induction
+* Training
+* Certification
+* PPE
+* Face enrollment
+
+Use:
+
+DRAFT
+ONBOARDING
+PENDING_REQUIREMENTS
+READY_FOR_WORK
+ACTIVE
+
+---
+
+# 13. ELIGIBILITY ENGINE
+
+Create a reusable eligibility engine.
+
+Example:
+
+Employee is eligible for a site if configured requirements are satisfied.
+
+Inputs:
+
+* Assignment
+* Site
+* Required documents
+* Training
+* Certification
+* Safety induction
+* Face enrollment
+* Other configured requirements
+
+Outputs:
+
+ELIGIBLE
+WARNING
+REVIEW_REQUIRED
+BLOCKED
+
+Never hard-code all eligibility rules into the UI.
+
+---
+
+# 14. LOCATION ENGINE
+
+Admin creates authorized locations.
+
+Support:
+
+* Office
+* Project Site
+* Site Zone
+* Warehouse
+* Factory
+* Customer Site
+* Field Location
+
+Location fields:
+
+* Name
+* Type
+* Address
+* Latitude
+* Longitude
+* Geofence radius
+* Active period
+* Attendance mode
+* Policy
+* Status
+
+Admin must be able to select a location on a map.
+
+Employees cannot alter authorized locations.
+
+Support location versioning.
+
+Historical attendance must preserve the policy/configuration used when the event happened.
+
+---
+
+# 15. ATTENDANCE ENGINE
+
+Attendance MUST be event-based.
+
+Do not design only:
+
+check_in
+check_out
+
+Design:
+
+Attendance Session
+
+containing:
+
+CHECK_IN
+BREAK_START
+BREAK_END
+CHECK_OUT
+
+with break_type metadata such as:
+
+LUNCH
+TEA
+REST
+PRAYER
+PERSONAL
+OTHER.
+
+Support multiple breaks.
+
+---
+
+# 16. GPS ATTENDANCE
+
+Check-in flow:
+
+Authentication
+→ Employee
+→ Active Work Assignment
+→ Authorized Site
+→ GPS
+→ GPS Accuracy
+→ Geofence
+→ Shift
+→ Attendance Policy
+→ Face Verification if required
+→ Liveness if required
+→ Attendance Event.
+
+Server calculates:
+
+* Distance
+* Late minutes
+* Early minutes
+* Work time
+* Break time
+* Overtime
+
+The mobile client must never control final attendance calculations.
+
+---
+
+# 17. FACE ATTENDANCE
+
+Support:
+
+* Face Enrollment
+* 1:1 Face Verification
+* Liveness / Presentation Attack Detection where supported
+* Verification status
+* Failed attempts
+* Re-enrollment workflow
+* Secure biometric metadata
+
+Avoid unnecessary retention of raw images.
+
+Do not expose biometric templates to ordinary administrators.
+
+Provide an audited fallback for failed biometric verification.
+
+Design for construction environments:
+
+* Helmets
+* Outdoor lighting
+* Dust
+* Safety glasses
+* Masks
+* Poor connectivity
+
+Do not assume perfect recognition conditions.
+
+---
+
+# 18. CHECK-IN / CHECK-OUT
+
+Support policy-configurable combinations:
+
+GPS only
+Face only
+GPS + Face
+Biometric device
+Kiosk
+QR
+Manual
+
+For construction mobile attendance, GPS + Face can be a recommended configuration.
+
+Do NOT assume every site needs the most restrictive configuration.
+
+---
+
+# 19. LUNCH / BREAK
+
+Support:
+
+* Lunch
+* Tea
+* Rest
+* Prayer
+* Personal
+* Other
+
+Each has:
+
+BREAK_START
+BREAK_END
+
+Policies can define:
+
+* Allowed duration
+* Paid/unpaid
+* Allowed window
+* Maximum breaks
+* Whether GPS is required
+* Whether face is required
+* Whether excess duration triggers an exception
+
+---
+
+# 20. SHIFT ENGINE
+
+Support:
+
+FIXED
+FLEXIBLE
+OVERNIGHT
+ROTATING
+SPLIT
+PROJECT
+ON_CALL
+OPEN
+
+Every shift can define:
+
+* Start
+* End
+* Grace
+* Breaks
+* Lunch
+* Late threshold
+* Early checkout threshold
+* Overtime threshold
+* Working days
+* Weekly off
+* Rounding
+* Time zone
+* Cross-midnight behavior
+
+Explicitly handle night shifts where checkout happens on the next calendar day.
+
+---
+
+# 21. ROSTER ENGINE
+
+Separate:
+
+SHIFT TEMPLATE
+from
+ROSTER ASSIGNMENT.
+
+Roster supports:
+
+* Employee
+* Crew
+* Project
+* Site
+* Shift
+* Date
+* Status
+
+Support:
+
+* Rotations
+* Shift swap
+* Replacement
+* Open shift
+* Holiday
+* Leave
+* Temporary schedule
+* Project-specific roster
+
+Roster lifecycle:
+
+DRAFT
+PUBLISHED
+LOCKED
+
+---
+
+# 22. EXCEPTION ENGINE
+
+Automatically detect:
+
+* Late
+* Early checkout
+* Missing checkout
+* Missed break
+* Missed lunch
+* Break overrun
+* Overtime
+* Attendance mismatch
+* Location mismatch
+* Face failure
+* Device anomaly
+* Other configurable exceptions
+
+---
+
+# 23. PERMISSION ENGINE
+
+Create generic attendance permission types:
+
+LATE
+EARLY_CHECKOUT
+MISSING_CHECKOUT
+ATTENDANCE_CORRECTION
+OVERTIME
+BREAK_OVERRUN
+MISSED_BREAK_EVENT
+
+Allow:
+
+* Automatic creation
+* Employee reason
+* Manager approval
+* HR approval
+* Multi-level approval
+* Auto-approval
+* Escalation
+* Deadline
+* Replacement approver
+
+Example:
+
+IF
+late <= 10
+AND GPS verified
+AND face verified
+AND monthly count < threshold
+
+THEN
+AUTO_APPROVE.
+
+---
+
+# 24. LEAVE ENGINE
+
+Design:
+
+Leave Type
+Leave Policy
+Leave Balance
+Leave Request
+Approval
+
+Support:
+
+* Casual
+* Sick
+* Earned
+* Unpaid
+* Comp Off
+* Company-specific types
+
+Rules:
+
+* Accrual
+* Carry-forward
+* Expiry
+* Half day
+* Negative balance if allowed
+* Advance notice
+* Blackout period if configured
+
+Leave must integrate with:
+
+Roster
+Attendance
+Payroll.
+
+---
+
+# 25. OVERTIME ENGINE
+
+OT must be policy-driven.
+
+Calculate from:
+
+* Shift
+* Actual events
+* Breaks
+* Scheduled end
+* Approved exceptions
+* Minimum OT threshold
+* Rounding
+* Caps
+* Approval status
+
+Only APPROVED OT should normally feed payroll as payable overtime.
+
+---
+
+# 26. PAYROLL ENGINE
+
+Support:
+
+Monthly salary
+Daily wage
+Hourly wage
+Contract labour
+
+Payroll flow:
+
+Payroll Period
+→ Collect attendance
+→ Collect leave
+→ Collect LOP
+→ Collect approved OT
+→ Calculate
+→ Validate
+→ Review
+→ Approve
+→ Process
+→ Generate payslips
+→ Lock.
+
+Design:
+
+Salary Structure
+Salary Component
+Employee Salary
+Payroll Run
+Payroll Item
+Payslip
+
+---
+
+# 27. COMPLIANCE ENGINE
+
+Do not hard-code statutory values.
+
+Design:
+
+Compliance Rule
+Jurisdiction
+Effective Date
+Version
+Applicability
+Formula
+Source
+Status.
+
+Cover applicable:
+
+* Wages
+* Minimum wage
+* Overtime
+* Social security
+* Attendance/muster
+* Wage registers
+* Wage slips
+* Deductions
+* Construction-related requirements
+* State-specific requirements
+
+Build an admin review/version mechanism.
+
+---
+
+# 28. CONTRACT LABOUR
+
+Design:
+
+Contractor
+Contract
+Work Order
+Contractor Worker
+Worker Documents
+Worker Assignment
+Worker Attendance
+Worker Eligibility
+Contractor Workforce Report
+
+Future:
+
+Vendor billing
+Worker settlement
+Contractor performance.
+
+---
+
+# 29. PROJECT LABOUR COST
+
+Create cost allocation from:
+
+Employee
+→ Assignment
+→ Attendance
+→ Payable time
+→ Rate
+→ Project.
+
+Support:
+
+* Regular labour
+* OT
+* Contractor labour
+* Daily wage
+* Hourly wage
+* Cost code
+* Cost category
+
+Reports:
+
+Project
+Site
+Trade
+Contractor
+Worker.
+
+---
+
+# 30. MANPOWER PLANNING
+
+Project manager should enter:
+
+Required workforce
+by:
+
+* Trade
+* Role
+* Site
+* Zone
+* Shift
+* Date
+
+System calculates:
+
+Required
+Assigned
+Scheduled
+Present
+Available
+Absent
+Leave
+Shortage.
+
+---
+
+# 31. DAILY MUSTER
+
+Design a first-class Daily Muster.
+
+Fields:
+
+* Project
+* Site
+* Date
+* Expected
+* Present
+* Absent
+* Leave
+* Direct workers
+* Contractor workers
+* OT workers
+* Trade breakdown
+* Zone breakdown
+
+Support PDF/Excel export.
+
+---
+
+# 32. SITE HEADCOUNT
+
+Provide a near-real-time operational view:
+
+WORKING
+ON LUNCH
+ON BREAK
+CHECKED OUT
+ABSENT
+EXPECTED
+NOT CHECKED IN
+
+Allow filtering by:
+
+* Project
+* Site
+* Zone
+* Supervisor
+* Trade
+* Contractor
+* Shift.
+
+---
+
+# 33. SAFETY / TRAINING
+
+Design:
+
+Training
+Training Assignment
+Training Completion
+Certification
+Certification Expiry
+Safety Induction
+Site Eligibility
+PPE
+
+Allow each project/site/trade to define its own requirements.
+
+---
+
+# 34. DOCUMENTS
+
+Document metadata:
+
+* Type
+* Employee
+* Contractor
+* Project
+* Issue date
+* Expiry date
+* Status
+* Version
+* Storage location.
+
+Automations:
+
+30 days
+15 days
+7 days
+Expired
+
+where configured.
+
+---
+
+# 35. PPE / ASSET MANAGEMENT
+
+Support:
+
+Helmet
+Shoes
+Vest
+Tools
+ID card
+Mobile/device
+Other assets.
+
+Track:
+
+AVAILABLE
+ASSIGNED
+IN_USE
+RETURNED
+DAMAGED
+RETIRED.
+
+---
+
+# 36. REPORTING
+
+Create reports for:
+
+HR
+Employees
+Attendance
+Leave
+Overtime
+Permissions
+Projects
+Sites
+Trades
+Contractors
+Manpower
+Daily Muster
+Labour Cost
+Payroll
+Compliance
+Training
+Documents.
+
+Exports:
+
+CSV
+Excel
+PDF.
+
+---
+
+# 37. DASHBOARDS
+
+Owner dashboard:
+
+Employees
+Present
+Absent
+Leave
+Projects
+Sites
+Pending approvals
+Payroll
+Labour cost.
+
+HR dashboard:
+
+Headcount
+Onboarding
+Documents
+Attendance
+Leave
+Payroll
+Compliance.
+
+Project manager dashboard:
+
+Project workforce
+Required
+Assigned
+Present
+Shortage
+OT
+Labour cost.
+
+Supervisor dashboard:
+
+My workers
+Present
+Late
+Leave
+Permissions
+OT
+Manpower.
+
+---
+
+# 38. MOBILE APP
+
+Employee:
+
+Home
+Shift
+Attendance
+Lunch
+Break
+Leave
+Permissions
+Payslips
+Documents
+Profile.
+
+Supervisor:
+
+Site
+Workers
+Attendance
+Roster
+Approvals
+Manpower
+OT.
+
+Keep worker UX extremely simple.
+
+---
+
+# 39. AI ARCHITECTURE
+
+AI must NOT directly access the database.
+
+Use:
+
+User
+→ AI Assistant
+→ Intent
+→ Permission check
+→ Tool
+→ Service
+→ Database
+→ Result
+→ AI response.
+
+Potential commands:
+
+"Who is absent today?"
+"How many workers are on Tower A?"
+"Which project has manpower shortage?"
+"Show unresolved attendance corrections."
+"Prepare today's site workforce report."
+"How much labour cost did Project B incur?"
+
+All data must remain tenant/role scoped.
+
+---
+
+# 40. SECURITY
+
+Design:
+
+* Tenant isolation
+* RBAC
+* Scope-based permissions
+* MFA-ready architecture
+* JWT/session security
+* Encryption
+* Audit logs
+* Secure file storage
+* API validation
+* Rate limiting
+* Device management
+* Biometric protection
+* Data retention
+* Backup and recovery
+
+---
+
+# 41. AUDIT
+
+Track:
+
+CREATE
+UPDATE
+DELETE
+LOGIN
+LOGOUT
+EXPORT
+DOWNLOAD
+APPROVE
+REJECT
+CHECK_IN
+CHECK_OUT
+PAYROLL_PROCESS
+PAYROLL_APPROVE
+PAYROLL_LOCK
+FACE_ENROLL
+FACE_REENROLL
+LOCATION_CHANGE
+PERMISSION_ACTION.
+
+Sensitive changes must include:
+
+user
+timestamp
+entity
+entity id
+action
+before/after where appropriate
+reason where required.
+
+---
+
+# 42. MOBILE OFFLINE MODE
+
+Construction sites may have weak internet.
+
+Design:
+
+Capture locally
+→ encrypted pending event
+→ synchronization
+→ server validation
+→ conflict handling.
+
+Never allow users to alter the authoritative timestamp/location after capture.
+
+Distinguish:
+
+ONLINE_VERIFIED
+from
+OFFLINE_SYNCED.
+
+---
+
+# 43. API DESIGN
+
+Use:
+
+/api/v1
+
+with domain boundaries.
+
+Standardize:
+
+success
+data
+message
+meta
+error.code
+error.message
+validation errors.
+
+Do not allow each module to invent a different API pattern.
+
+---
+
+# 44. BACKEND ARCHITECTURE
+
+Prefer modular architecture:
+
+auth
+organization
+people
+construction
+scheduling
+attendance
+leave
+permissions
+payroll
+compliance
+documents
+training
+notifications
+reports
+analytics
+audit
+workflow
+ai.
+
+Do not start with microservices.
+
+Use a modular monolith initially, with clean domain boundaries.
+
+Extract services only when real scaling/operational requirements justify it.
+
+---
+
+# 45. QUEUES / BACKGROUND WORKERS
+
+Use asynchronous workers for:
+
+* Payroll calculation
+* Payslip generation
+* Email
+* Push
+* Report generation
+* Document expiry
+* Notifications
+* AI processing
+* Batch imports
+* Analytics aggregation.
+
+---
+
+# 46. OBJECT STORAGE
+
+Do not store large files directly in PostgreSQL.
+
+Use object storage for:
+
+* Documents
+* Payslips
+* Training certificates
+* Offer letters
+* Other attachments.
+
+PostgreSQL stores metadata.
+
+---
+
+# 47. FRONTEND ARCHITECTURE
+
+Recommended:
+
+apps/web
+
+modules:
+
+people
+construction
+projects
+sites
+workforce
+scheduling
+attendance
+leave
+payroll
+compliance
+documents
+reports
+settings.
+
+Each module should contain:
+
+components
+hooks
+API
+schemas
+types
+pages
+permissions.
+
+---
+
+# 48. TESTING
+
+Every domain needs:
+
+Unit tests
+Integration tests
+API tests
+E2E tests
+Security tests.
+
+Critical E2E:
+
+Create organization
+→ create project
+→ create site
+→ add employee
+→ assign employee
+→ assign shift
+→ face enrollment
+→ GPS check-in
+→ lunch
+→ checkout
+→ late permission
+→ approval
+→ payroll
+→ payslip
+→ project labour cost.
+
+Critical security test:
+
+Tenant A must NEVER access Tenant B.
+
+---
+
+# 49. DOCUMENT OUTPUT
+
+Create the following documents:
+
+docs/
+├── 01_PRODUCT_VISION.md
+├── 02_MARKET_RESEARCH.md
+├── 03_PRD.md
+├── 04_USER_ROLES.md
+├── 05_MODULE_CATALOG.md
+├── 06_DOMAIN_MODEL.md
+├── 07_WORKFLOWS.md
+├── 08_ONBOARDING_ENGINE.md
+├── 09_PROJECT_SITE_MODEL.md
+├── 10_WORK_ASSIGNMENT.md
+├── 11_SHIFT_ENGINE.md
+├── 12_ROSTER_ENGINE.md
+├── 13_ATTENDANCE_ENGINE.md
+├── 14_GPS_GEOFENCE.md
+├── 15_FACE_ATTENDANCE.md
+├── 16_BREAK_LUNCH_ENGINE.md
+├── 17_EXCEPTION_ENGINE.md
+├── 18_PERMISSION_ENGINE.md
+├── 19_LEAVE_ENGINE.md
+├── 20_OVERTIME_ENGINE.md
+├── 21_PAYROLL_ENGINE.md
+├── 22_CONTRACTOR_MANAGEMENT.md
+├── 23_WORKFORCE_PLANNING.md
+├── 24_DAILY_MUSTER.md
+├── 25_LABOUR_COST.md
+├── 26_TRAINING_SAFETY.md
+├── 27_DOCUMENT_MANAGEMENT.md
+├── 28_COMPLIANCE.md
+├── 29_RBAC.md
+├── 30_SECURITY.md
+├── 31_PRIVACY.md
+├── 32_DATABASE_DESIGN.md
+├── 33_DATABASE_ERD.md
+├── 34_API_ARCHITECTURE.md
+├── 35_API_SPECIFICATION.md
+├── 36_WEB_UI_UX.md
+├── 37_MOBILE_APP.md
+├── 38_NOTIFICATION_ENGINE.md
+├── 39_WORKFLOW_ENGINE.md
+├── 40_ANALYTICS.md
+├── 41_AI_ARCHITECTURE.md
+├── 42_TESTING_STRATEGY.md
+├── 43_DEVOPS.md
+├── 44_DEPLOYMENT.md
+├── 45_DISASTER_RECOVERY.md
+├── 46_SUBSCRIPTION_BILLING.md
+├── 47_IMPLEMENTATION_ROADMAP.md
+├── 48_TASK_BREAKDOWN.md
+└── 49_ARCHITECTURE_DECISIONS.md
+
+---
+
+# 50. REQUIRED ARCHITECTURE DIAGRAMS
+
+Create Mermaid diagrams for:
+
+1. System architecture
+2. Tenant architecture
+3. Domain architecture
+4. Employee lifecycle
+5. Construction onboarding
+6. Work assignment lifecycle
+7. Project/site hierarchy
+8. Shift lifecycle
+9. Roster lifecycle
+10. GPS attendance
+11. Face verification
+12. Attendance session
+13. Lunch/break handling
+14. Late permission
+15. Approval workflow
+16. Leave workflow
+17. Overtime workflow
+18. Payroll lifecycle
+19. Project labour cost
+20. Contractor workforce
+21. Document expiry
+22. Site eligibility
+23. Notification architecture
+24. AI tool architecture
+25. Data flow
+26. Deployment architecture.
+
+---
+
+# 51. USER STORIES
+
+Write detailed user stories with acceptance criteria.
+
+Examples:
+
+US-ATT-001
+Worker checks in at assigned site using GPS and face.
+
+US-ATT-002
+Worker is outside geofence.
+
+US-ATT-003
+Worker has poor GPS accuracy.
+
+US-ATT-004
+Worker arrives late and system raises permission automatically.
+
+US-ATT-005
+Late permission is auto-approved.
+
+US-ATT-006
+Late permission goes to supervisor.
+
+US-ATT-007
+Worker starts lunch.
+
+US-ATT-008
+Worker ends lunch.
+
+US-ATT-009
+Worker forgets lunch end.
+
+US-ATT-010
+Worker forgets checkout.
+
+US-ATT-011
+Worker checks out early.
+
+US-ATT-012
+Worker generates overtime.
+
+US-ATT-013
+Supervisor approves overtime.
+
+US-PAY-001
+Payroll uses finalized attendance.
+
+Create similar coverage for every domain.
+
+---
+
+# 52. TASK BREAKDOWN
+
+After architecture is complete, create atomic implementation tasks.
+
+Example:
+
+ATT-001
+Attendance domain architecture
+
+ATT-002
+Attendance DB schema
+
+ATT-003
+Attendance event model
+
+ATT-004
+Geofence service
+
+ATT-005
+GPS validation
+
+ATT-006
+Face verification integration interface
+
+ATT-007
+Check-in API
+
+ATT-008
+Check-out API
+
+ATT-009
+Break API
+
+ATT-010
+Late calculation
+
+ATT-011
+Permission engine integration
+
+ATT-012
+Attendance mobile screen
+
+ATT-013
+Attendance history
+
+ATT-014
+Supervisor attendance screen
+
+ATT-015
+Tests
+
+Every task must include:
+
+* Objective
+* Scope
+* Files/modules expected
+* Dependencies
+* API contract
+* Database entities
+* Acceptance criteria
+* Tests
+* Security requirements
+* Out-of-scope requirements.
+
+---
+
+# 53. AGENT ASSIGNMENT FORMAT
+
+Every implementation task must be independently executable.
+
+Use:
+
+TASK ID
+TITLE
+CONTEXT
+OBJECTIVE
+SOURCE DOCUMENTS
+DEPENDENCIES
+INPUTS
+REQUIRED CHANGES
+API
+DATABASE
+UI
+TESTS
+ACCEPTANCE CRITERIA
+NON-GOALS.
+
+Do not assign vague tasks such as:
+
+"Build attendance."
+
+Instead use atomic tasks.
+
+---
+
+# 54. ARCHITECT REVIEW LOOP
+
+After task generation:
+
+1. Review all dependencies.
+2. Find circular dependencies.
+3. Check database consistency.
+4. Check API consistency.
+5. Check tenant isolation.
+6. Check permissions.
+7. Check workflow transitions.
+8. Check payroll dependencies.
+9. Check mobile/web parity.
+10. Check test coverage.
+11. Check compliance assumptions.
+12. Check privacy/security.
+13. Check whether implementation agents can execute tasks independently.
+
+Then produce:
+
+ARCHITECTURE_REVIEW.md
+
+with:
+
+PASS
+NEEDS REVISION
+BLOCKED
+
+for each domain.
+
+---
+
+# 55. FINAL OUTPUT
+
+Your final deliverables must include:
+
+A. Product blueprint
+B. Market research
+C. Feature matrix
+D. User roles
+E. Domain model
+F. Workflow architecture
+G. Database design
+H. API design
+I. Web UX architecture
+J. Mobile architecture
+K. Attendance engine
+L. GPS architecture
+M. Face architecture
+N. Permission engine
+O. Leave engine
+P. Payroll engine
+Q. Construction workforce engine
+R. Labour costing
+S. Contractor management
+T. Safety/compliance
+U. Security
+V. Privacy
+W. AI architecture
+X. Testing strategy
+Y. DevOps
+Z. Implementation roadmap
+AA. Atomic engineering tasks
+AB. Architecture review
+
+---
+
+# 56. IMPORTANT CONSTRAINTS
+
+Never:
+
+* Invent regulatory requirements.
+* Hard-code statutory rates without official sources.
+* Trust client-provided tenant IDs.
+* Allow client-side payroll calculation to become authoritative.
+* Allow employees to edit official site locations.
+* Treat current site settings as historical attendance truth.
+* Couple the whole system to one biometric vendor.
+* Couple the whole system to one GPS provider.
+* Store unnecessary biometric data.
+* Build microservices just for appearance.
+* Create giant onboarding forms.
+* Create separate construction/office attendance engines.
+* Copy competitor designs verbatim.
+* Implement unrelated features because they "might be useful."
+* Make AI directly query the database.
+
+Always prefer:
+
+* Modular architecture
+* Effective-dated records
+* Configurable rules
+* Reusable workflows
+* Strong tenant isolation
+* Auditable changes
+* Server-side calculations
+* Simple worker UX
+* Project-aware workforce data
+* Testable domain boundaries.
+
+---
+
+# 57. DEFINITION OF DONE
+
+The product architecture is complete only when:
+
+[ ] Product requirements are documented
+[ ] Market research is documented
+[ ] Construction domain is documented
+[ ] User roles are documented
+[ ] Employee lifecycle is complete
+[ ] Onboarding engine is complete
+[ ] Project/site model is complete
+[ ] Work assignment model is complete
+[ ] Shift engine is complete
+[ ] Roster engine is complete
+[ ] Attendance engine is complete
+[ ] GPS/geofence design is complete
+[ ] Face architecture is complete
+[ ] Break/lunch model is complete
+[ ] Exception engine is complete
+[ ] Permission engine is complete
+[ ] Leave engine is complete
+[ ] Overtime engine is complete
+[ ] Payroll engine is complete
+[ ] Contractor lifecycle is complete
+[ ] Labour costing is complete
+[ ] Daily muster is complete
+[ ] Safety/training is complete
+[ ] Compliance model is complete
+[ ] RBAC is complete
+[ ] Privacy/security is complete
+[ ] Database ERD is complete
+[ ] API specification is complete
+[ ] Web UX specification is complete
+[ ] Mobile specification is complete
+[ ] Notifications are complete
+[ ] Testing strategy is complete
+[ ] DevOps strategy is complete
+[ ] AI architecture is complete
+[ ] Implementation tasks are atomic
+[ ] Dependencies are validated
+[ ] Architect review is complete
+
+Do not begin implementation planning until the above architecture is internally consistent.
+
+# FINAL PRINCIPLE
+
+Build:
+
+# A CONSTRUCTION WORKFORCE OPERATING SYSTEM WITH HR + PAYROLL
+
+not:
+
+# A GENERIC HRMS WITH PROJECT FIELDS.
+
+The differentiating core is:
+
+Employee
+→ Assignment
+→ Project
+→ Site
+→ Shift
+→ Roster
+→ GPS + Face
+→ Lunch / Break
+→ Attendance
+→ Automatic Exceptions
+→ Permissions
+→ Approval
+→ Payroll
+→ Labour Cost
+→ Project Workforce Intelligence.
+
+## How I would use this agent
+
+Run the **Architect Agent first** against your existing construction-management documents and the current product repository. It should produce the complete `docs/` source-of-truth package and, critically, a **dependency-ordered `TASK_BREAKDOWN.md`**.
+
+Then your implementation pipeline becomes:
+
+```text
+CONSTRUCTION HRM ARCHITECT AGENT
+             ↓
+       SOURCE OF TRUTH
+             ↓
+      TASK BREAKDOWN
+             ↓
+ ┌───────────┼────────────┐
+ ↓           ↓            ↓
+Backend    Web Agent    Mobile Agent
+Agent       Agent         Agent
+ └───────────┼────────────┘
+             ↓
+         Test Agent
+             ↓
+      Security Review
+             ↓
+      Lead Architect
+             ↓
+       Fix / Re-review
+             ↓
+          Release
+```
+
+### The architecture I would lock in
+
+```text
+                 CONSTRUCTION HRM
+                       │
+       ┌───────────────┼────────────────┐
+       │               │                │
+      PEOPLE         WORKFORCE         MONEY
+       │               │                │
+ Employees          Projects          Payroll
+ Onboarding         Sites             Salary
+ Contractors        Locations         LOP
+ Documents          Assignments       OT
+ Skills             Shifts            Payslips
+ Training           Rosters           Labour Cost
+                    Attendance
+                       │
+              ┌────────┼────────┐
+              │        │        │
+             GPS      FACE     BREAK
+              │        │        │
+              └────────┼────────┘
+                       │
+                EXCEPTION ENGINE
+                       │
+           ┌───────────┼───────────┐
+           ↓           ↓           ↓
+          Late       Early        OT
+           │           │           │
+           └───────────┼───────────┘
+                       ↓
+                PERMISSION ENGINE
+                       ↓
+             AUTO / SUPERVISOR / HR
+                       ↓
+                 FINAL ATTENDANCE
+                       ↓
+                    PAYROLL
+                       ↓
+               PROJECT LABOUR COST
+                       ↓
+                  ANALYTICS / AI
+```
+
+The market evidence suggests that **GPS, face, time clocks, geofencing, shifts and approvals are expected capabilities rather than sufficient differentiation**. The construction-specific opportunity is the connected chain of **project/site/work assignment + workforce scheduling + contractor workers + site eligibility + attendance + manpower + labour costing**. That is the direction I would use for the product rather than attempting to reproduce a generic HR suite feature-for-feature. ([BiOKnox][3])
+
+[1]: https://support.procore.com/products/online/user-guide/project-level/timesheets/tutorials/create-a-timesheet?utm_source=chatgpt.com "Create a Timesheet - Procore"
+[2]: https://www.zoho.com/in/payroll/help/employer/leave-and-attendance/?utm_source=chatgpt.com "Leave and Attendance | Zoho Payroll"
+[3]: https://www.bioknox.in/clms-software?utm_source=chatgpt.com "Contract Labour Management Software | CLMS System India | BiOKnox"
+[4]: https://labour.gov.in/sites/default/files/pib2209767.pdf?utm_source=chatgpt.com "Press Release:Press Information Bureau"
+[5]: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf?utm_source=chatgpt.com "THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]"
+[6]: https://help.rakenapp.com/en/articles/14231741-how-to-add-workers-to-a-project-in-raken?utm_source=chatgpt.com "How to Add Workers to a Project in Raken | Raken Help Center"
+[7]: https://assignar.com/crew-scheduling/?utm_source=chatgpt.com "Best Construction Scheduling Software | Assignar"
+[8]: https://buildertrend.com/help-article/time-clock-overview/?utm_source=chatgpt.com "Time Clock Overview & Tracking - Buildertrend"
+[9]: https://www.keka.com/attendance-management-system?utm_source=chatgpt.com "Attendance Management | Keka HR"
+[10]: https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf?v=20260609051130&utm_source=chatgpt.com "Compliance Handbook for"
+[11]: https://www.bioknox.in/faq?utm_source=chatgpt.com "HRMS Software FAQs | Payroll, Attendance & CLMS Questions | BiOKnox"
+[12]: https://buildertrend.com/help-article/time-clock-on-mobile/?utm_source=chatgpt.com "Use Time Clock on Mobile - Buildertrend"
